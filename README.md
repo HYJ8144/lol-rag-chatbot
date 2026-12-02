@@ -81,10 +81,11 @@
 
 ## 4. 테스트 결과
 
-<img width="1000" height="900" alt="image" src="https://github.com/user-attachments/assets/c5442d63-641b-4e92-bbf3-ad2f55285e65" />
-<img width="1000" height="600" alt="image" src="https://github.com/user-attachments/assets/a5113bcb-ac92-433c-a111-d04787397704" />
-<img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/d2ffaccb-fd8b-42c9-a462-05cba371229d" />
-<img width="1000" height="200" alt="image" src="https://github.com/user-attachments/assets/60f1be05-61ba-4834-97d4-711ac4e44ae5" />
+<img width="1560" height="1378" alt="image" src="https://github.com/user-attachments/assets/430cecf7-de9a-4b9c-bda1-dfd4afffcdd7" />
+<img width="1580" height="830" alt="image" src="https://github.com/user-attachments/assets/a3dce3ce-73fd-4c5d-b2c7-2bd1c3cdc942" />
+<img width="1578" height="1380" alt="image" src="https://github.com/user-attachments/assets/e70c2413-2f8e-47d4-9206-01622eef98cf" />
+<img width="1580" height="962" alt="image" src="https://github.com/user-attachments/assets/6788b1a5-ca64-457e-bb0a-61bc0e539205" />
+<img width="1600" height="730" alt="image" src="https://github.com/user-attachments/assets/153b2200-39af-4103-9d2e-41b2853b9773" />
 
 ---
 
