@@ -81,7 +81,8 @@
 
 ## 4. 테스트 결과
 
-(실제 챗봇 응답을 복사해서 붙여넣기)
+<img width="1588" height="1470" alt="image" src="https://github.com/user-attachments/assets/c5442d63-641b-4e92-bbf3-ad2f55285e65" />
+
 
 ---
 
