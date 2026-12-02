@@ -81,10 +81,10 @@
 
 ## 4. 테스트 결과
 
-<img width="1588" height="1470" alt="image" src="https://github.com/user-attachments/assets/c5442d63-641b-4e92-bbf3-ad2f55285e65" />
-<img width="1586" height="1162" alt="image" src="https://github.com/user-attachments/assets/a5113bcb-ac92-433c-a111-d04787397704" />
-<img width="1574" height="952" alt="image" src="https://github.com/user-attachments/assets/d2ffaccb-fd8b-42c9-a462-05cba371229d" />
-<img width="1582" height="748" alt="image" src="https://github.com/user-attachments/assets/60f1be05-61ba-4834-97d4-711ac4e44ae5" />
+<img width="1000" height="900" alt="image" src="https://github.com/user-attachments/assets/c5442d63-641b-4e92-bbf3-ad2f55285e65" />
+<img width="1000" height="600" alt="image" src="https://github.com/user-attachments/assets/a5113bcb-ac92-433c-a111-d04787397704" />
+<img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/d2ffaccb-fd8b-42c9-a462-05cba371229d" />
+<img width="1000" height="200" alt="image" src="https://github.com/user-attachments/assets/60f1be05-61ba-4834-97d4-711ac4e44ae5" />
 
 ---
 
