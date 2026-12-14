@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>롤 빌드 챗봇</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root, [data-theme="dark"] {
+            --bg-gradient-start: #0f0c29;
+            --bg-gradient-mid: #302b63;
+            --bg-gradient-end: #24243e;
+            --text-color: #eee;
+            --text-muted: #aaa;
+            --accent: #e94560;
+            --accent-dark: #c23a51;
+            --card-bg: rgba(22, 33, 62, 0.9);
+            --input-bg: #1a1a2e;
+            --answer-bg: #0f0c29;
+            --border-color: #333;
+            --example-bg: #1a1a2e;
+            --example-border: #444;
+            --code-bg: #1a1a2e;
+        }
+
+        [data-theme="light"] {
+            --bg-gradient-start: #f5f7fa;
+            --bg-gradient-mid: #e4e8f0;
+            --bg-gradient-end: #dfe6ed;
+            --text-color: #333;
+            --text-muted: #666;
+            --accent: #e94560;
+            --accent-dark: #c23a51;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --input-bg: #fff;
+            --answer-bg: #f8f9fa;
+            --border-color: #ddd;
+            --example-bg: #f0f0f0;
+            --example-border: #ccc;
+            --code-bg: #f0f0f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-mid) 50%, var(--bg-gradient-end) 100%);
+            min-height: 100vh;
+            color: var(--text-color);
+            padding: 40px 20px;
+            transition: background 0.3s, color 0.3s;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 0.6s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+        .theme-toggle {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 8px 16px;
+            cursor: pointer;
+            color: var(--text-color);
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .theme-toggle:hover {
+            border-color: var(--accent);
+        }
+        .chat-box {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--border-color);
+        }
+        .input-area {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        #question-input {
+            flex: 1;
+            padding: 16px 20px;
+            font-size: 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--input-bg);
+            color: var(--text-color);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        #question-input:focus {
+            border-color: var(--accent);
+        }
+        #question-input::placeholder {
+            color: var(--text-muted);
+        }
+        #send-button {
+            padding: 16px 28px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            transition: transform 0.2s;
+        }
+        #send-button:hover {
+            transform: translateY(-3px);
+        }
+        #send-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        #status {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 15px;
+            min-height: 20px;
+        }
+        #answer {
+            min-height: 200px;
+            padding: 20px;
+            background: var(--answer-bg);
+            border-radius: 12px;
+            line-height: 1.8;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+        }
+        #answer.loading {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { border-color: var(--border-color); }
+            50% { border-color: var(--accent); }
+        }
+        #answer:empty::before {
+            content: "답변이 여기에 표시됩니다.";
+            color: var(--text-muted);
+        }
+        /* 마크다운 스타일 */
+        #answer h1, #answer h2, #answer h3 {
+            color: var(--accent);
+            margin: 15px 0 10px 0;
+        }
+        #answer ul, #answer ol {
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+        #answer li {
+            margin-bottom: 5px;
+        }
+        #answer strong {
+            color: var(--accent);
+        }
+        #answer code {
+            background: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        #answer p {
+            margin-bottom: 10px;
+        }
+        .examples {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        .examples h3 {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .example-btn {
+            display: inline-block;
+            padding: 8px 16px;
+            margin: 4px;
+            background: var(--example-bg);
+            border: 1px solid var(--example-border);
+            border-radius: 20px;
+            color: var(--text-muted);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .example-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+        .spinner {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <button class="theme-toggle" id="theme-toggle">
+                <i class="fas fa-moon"></i> 다크
+            </button>
+            <h1><i class="fas fa-gamepad"></i> 롤 빌드 챗봇</h1>
+            <p>챔피언, 상대, 포지션을 포함해서 질문하세요</p>
+        </header>
+
+        <div class="chat-box">
+            <div class="input-area">
+                <input type="text" id="question-input" placeholder="예: 미드 아리 vs 제드 빌드 알려줘">
+                <button id="send-button"><i class="fas fa-paper-plane"></i> 질문</button>
+            </div>
+            <p id="status"></p>
+            <div id="answer"></div>
+
+            <div class="examples">
+                <h3>예시 질문</h3>
+                <button class="example-btn" data-q="미드 아리 vs 제드 빌드 알려줘">미드 아리 vs 제드</button>
+                <button class="example-btn" data-q="탑 다리우스 vs 가렌 룬 알려줘">탑 다리우스 vs 가렌</button>
+                <button class="example-btn" data-q="정글 리신 시작 아이템 뭐야?">정글 리신 시작템</button>
+                <button class="example-btn" data-q="원딜 징크스 vs 케이틀린 스킬 순서">원딜 징크스 vs 케이틀린</button>
+                <button class="example-btn" data-q="서포터 쓰레쉬 vs 룰루 코어 빌드">서포터 쓰레쉬 vs 룰루</button>
+            </div>
+        </div>
+
+        <footer>Powered by RAG + Gemini</footer>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
